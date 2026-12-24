@@ -1,7 +1,3 @@
-完整的  wrangler.toml  如下，全选替换原文件内容即可（已加上  email  发信绑定）：
-
- 
-
 name = "cloud-mail"
 
 main = "src/index.js"
@@ -80,17 +76,3 @@ jwt_secret = "x7Kp2mQ9vL4nR8sT1wY6zA3bC5dE0fG2"
 
 command = "pnpm --prefix ../mail-vue install && pnpm --prefix ../mail-vue run build"
 
- 
-
-操作
-
-GitHub →  hcs151/cloud-mail  →  mail-worker/wrangler.toml  → 铅笔图标编辑
-全选删除原有内容 → 粘贴上面这段
-往下滚，点 Commit changes
-
-随后注意两点
-
-CF 会自动构建。若报  npm error Cannot read properties of null (reading 'matches') ，说明 CF 后台构建命令还是 npm：去「设置 → 构建」把构建命令改成  cd ../mail-vue && pnpm install && pnpm run build ，保存后再重试部署。
-若构建报 send_email 相关错误，说明该 Zone 的 Email Routing 还没被 CF 认全，把日志末尾发我。
-
-构建绿了就去发一封到  723415695@qq.com ，这次  c.env.email  有值了，应该能走通。
